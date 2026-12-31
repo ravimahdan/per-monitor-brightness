@@ -1,0 +1,7 @@
+{
+    "uuid": "per-monitor-brightness@local",
+    "name": "Per-monitor brightness",
+    "description": "One brightness slider for each connected monitor. Customized from 'brightness-and-gamma-applet@cardsurf' by cardsurf and claudiux.",
+    "version": "1.0.0",
+    "author": "claudiux"
+}

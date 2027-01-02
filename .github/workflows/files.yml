@@ -1,0 +1,25 @@
+# Checks scripts, settings and translations for mistakes, without a desktop.
+name: Files
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Shell scripts
+        run: git ls-files -z '*.sh' | xargs -0 -r shellcheck -S warning
+      - name: JSON
+        run: git ls-files -z '*.json' | xargs -0 -r -n1 python3 -m json.tool > /dev/null
+      - name: Python
+        run: git ls-files -z '*.py' | xargs -0 -r python3 -m py_compile
+      - name: JavaScript
+        run: git ls-files -z '*.js' | xargs -0 -r -n1 node --check
